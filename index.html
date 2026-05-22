@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AltText.ai · Paid Media Audit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fafaf7;
+    --bg-elev: #ffffff;
+    --ink: #14110d;
+    --ink-soft: #5a5550;
+    --ink-faint: #908a82;
+    --rule: #e8e3da;
+    --rule-soft: #f0ece4;
+    --accent: #c2410c;
+    --accent-soft: #fef3eb;
+    --green: #15803d;
+    --green-soft: #ecfdf3;
+    --red: #b91c1c;
+    --red-soft: #fef2f2;
+    --amber: #b45309;
+    --amber-soft: #fefce8;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .container {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    padding: 96px 0 72px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .hero-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 28px;
+  }
+
+  .hero-meta span:not(:last-child)::after {
+    content: '·';
+    margin: 0 10px;
+    color: var(--rule);
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 56px;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    margin-bottom: 20px;
+    font-variation-settings: "opsz" 144;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 400;
+  }
+
+  .hero-sub {
+    font-size: 19px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 640px;
+    font-weight: 400;
+  }
+
+  .hero-stats {
+    margin-top: 56px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .stat {
+    padding: 24px 0;
+    border-right: 1px solid var(--rule);
+  }
+
+  .stat:last-child { border-right: none; }
+  .stat:nth-child(odd) { padding-left: 0; }
+  .stat:nth-child(even) { padding-left: 20px; }
+  .stat:not(:first-child) { padding-left: 20px; }
+
+  .stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 8px;
+  }
+
+  .stat-value {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    font-variation-settings: "opsz" 144;
+  }
+
+  .stat-value.accent { color: var(--accent); }
+
+  /* ============ PLATFORM SECTIONS ============ */
+  .platform {
+    padding: 80px 0 40px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .platform-tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 6px 10px;
+    border: 1px solid var(--ink);
+    margin-bottom: 24px;
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 38px;
+    line-height: 1.1;
+    letter-spacing: -0.022em;
+    margin-bottom: 16px;
+    font-variation-settings: "opsz" 144;
+  }
+
+  .platform-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-faint);
+    margin-bottom: 36px;
+  }
+
+  .platform-meta span:not(:last-child)::after {
+    content: '·';
+    margin: 0 8px;
+    color: var(--rule);
+  }
+
+  .tldr {
+    background: var(--bg-elev);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--accent);
+    padding: 24px 28px;
+    margin-bottom: 56px;
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--ink);
+  }
+
+  .tldr-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 22px;
+    line-height: 1.25;
+    letter-spacing: -0.012em;
+    margin-bottom: 18px;
+    margin-top: 48px;
+    font-variation-settings: "opsz" 96;
+  }
+
+  h3 .num {
+    color: var(--ink-faint);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    margin-right: 14px;
+    vertical-align: middle;
+    position: relative;
+    top: -2px;
+  }
+
+  p {
+    margin-bottom: 16px;
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  p strong {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  p code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    background: var(--rule-soft);
+    padding: 2px 6px;
+    border-radius: 3px;
+    color: var(--ink);
+  }
+
+  /* ============ TABLES ============ */
+  .table-wrap {
+    margin: 28px 0;
+    border: 1px solid var(--rule);
+    background: var(--bg-elev);
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  thead th {
+    text-align: left;
+    padding: 14px 18px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    border-bottom: 1px solid var(--rule);
+    background: var(--rule-soft);
+  }
+
+  thead th.num-col {
+    text-align: right;
+  }
+
+  tbody td {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--rule-soft);
+    color: var(--ink);
+    vertical-align: middle;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  tbody td.num-col {
+    text-align: right;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  tbody td.label-col {
+    font-weight: 500;
+  }
+
+  tbody td.label-col code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    background: none;
+    padding: 0;
+  }
+
+  .pill {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 2px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    font-family: 'JetBrains Mono', monospace;
+    text-transform: uppercase;
+  }
+
+  .pill.good { background: var(--green-soft); color: var(--green); }
+  .pill.bad { background: var(--red-soft); color: var(--red); }
+  .pill.warn { background: var(--amber-soft); color: var(--amber); }
+
+  /* ============ RECOMMENDATION BLOCKS ============ */
+  .recs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin: 32px 0 16px;
+    border: 1px solid var(--rule);
+    background: var(--bg-elev);
+  }
+
+  .rec {
+    padding: 24px;
+    border-right: 1px solid var(--rule);
+  }
+
+  .rec:last-child { border-right: none; }
+
+  .rec-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+
+  .rec ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .rec li {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink);
+    padding: 10px 0;
+    border-bottom: 1px solid var(--rule-soft);
+    position: relative;
+    padding-left: 18px;
+  }
+
+  .rec li:last-child {
+    border-bottom: none;
+  }
+
+  .rec li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+  }
+
+  /* ============ COMPARISON TABLE (Meta vs LinkedIn) ============ */
+  .compare {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 56px 0;
+    margin: 80px 0 0;
+  }
+
+  .compare .container {
+    max-width: 880px;
+  }
+
+  .compare h2 {
+    color: var(--bg);
+  }
+
+  .compare h2 em {
+    color: var(--accent-soft);
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .compare .platform-tag {
+    background: var(--bg);
+    color: var(--ink);
+    border-color: var(--bg);
+  }
+
+  .compare-table {
+    margin-top: 36px;
+    border: 1px solid #2a2620;
+    background: #1c1814;
+  }
+
+  .compare-table table {
+    width: 100%;
+  }
+
+  .compare-table thead th {
+    background: #1c1814;
+    color: var(--ink-faint);
+    border-bottom: 1px solid #2a2620;
+  }
+
+  .compare-table tbody td {
+    color: var(--bg);
+    border-bottom: 1px solid #2a2620;
+    padding: 16px 18px;
+  }
+
+  .compare-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .compare-table tbody td.label-col {
+    color: var(--ink-faint);
+    font-weight: 400;
+  }
+
+  .compare-table tbody td.num-col {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    text-align: left;
+  }
+
+  .compare-table .winner {
+    color: #fdba74;
+    font-weight: 600;
+  }
+
+  /* ============ CONCLUSION ============ */
+  .conclusion {
+    padding: 80px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .conclusion p {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .conclusion-actions {
+    margin-top: 36px;
+    counter-reset: action;
+  }
+
+  .action {
+    border-top: 1px solid var(--rule);
+    padding: 24px 0;
+    display: grid;
+    grid-template-columns: 50px 1fr;
+    gap: 24px;
+    align-items: baseline;
+  }
+
+  .action:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .action::before {
+    counter-increment: action;
+    content: counter(action, decimal-leading-zero);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .action h4 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 1.2;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+
+  .action p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  /* ============ FOOTER ============ */
+  footer {
+    padding: 48px 0 72px;
+    text-align: left;
+  }
+
+  footer p {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+    margin: 0;
+  }
+
+  /* ============ HIGHLIGHT CALLOUT ============ */
+  .callout {
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    padding: 20px 24px;
+    margin: 24px 0;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .callout strong {
+    color: var(--accent);
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 720px) {
+    .container { padding: 0 20px; }
+    h1 { font-size: 36px; }
+    h2 { font-size: 28px; }
+    h3 { font-size: 19px; }
+    .hero { padding: 64px 0 48px; }
+    .hero-sub { font-size: 16px; }
+    .hero-stats {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .stat {
+      padding: 20px 16px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .stat:nth-child(2) { border-right: none; }
+    .stat:nth-last-child(-n+2) { border-bottom: none; }
+    .platform { padding: 56px 0 32px; }
+    .recs { grid-template-columns: 1fr; }
+    .rec { border-right: none; border-bottom: 1px solid var(--rule); }
+    .rec:last-child { border-bottom: none; }
+    .action { grid-template-columns: 40px 1fr; gap: 16px; }
+    table { font-size: 13px; }
+    thead th, tbody td { padding: 12px 12px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-meta">
+        <span>AltText.ai</span>
+        <span>Paid Media Audit</span>
+        <span>May 2026</span>
+      </div>
+      <h1>Two channels.<br>Same playbook.<br>One is <em>working</em>.</h1>
+      <p class="hero-sub">
+        A 90-day audit of AltText.ai's LinkedIn and Meta accounts. Meta is producing purchase economics LinkedIn just isn't matching right now. The gap isn't really about the channels themselves, it's about how they're set up. A handful of fixes per platform should unlock real efficiency.
+      </p>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-label">Combined spend</div>
+          <div class="stat-value">$31,290</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">LinkedIn CPA</div>
+          <div class="stat-value">$2,997<span style="font-size: 12px; color: var(--ink-faint); margin-left: 4px; letter-spacing: 0;">/trial</span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Meta CPA</div>
+          <div class="stat-value accent">$308<span style="font-size: 12px; color: var(--ink-faint); margin-left: 4px; letter-spacing: 0;">/purchase</span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Period</div>
+          <div class="stat-value" style="font-size: 16px;">90 days</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LINKEDIN ============ -->
+  <section class="platform">
+    <div class="container">
+      <div class="platform-tag">Part 01 / LinkedIn Ads</div>
+      <h2>LinkedIn is funding one ad set with everything else.</h2>
+      <div class="platform-meta">
+        <span>Feb 21 to May 21, 2026</span>
+        <span>Spend $14,985</span>
+        <span>Account 514381628</span>
+      </div>
+
+      <div class="tldr">
+        <span class="tldr-label">TL;DR</span>
+        Reviewing the first 90 days, we spent ~$15K and generated 5 free trials with 0 tracked purchases. Our blended CPA per real trial is ~$2,997 against an annual LTV of $700 to $1,500. The economics aren't working right now, but my read is that we just need a few high-impact fixes, not a total rebuild. <strong>One single ad set is driving 10 of our 16 conversions at a $160 CPA</strong>. Everything else is basically just funding that one.
+      </div>
+
+      <h3><span class="num">01</span>Campaign structure &amp; audiences</h3>
+      <p>
+        Right now all campaigns are optimizing for Free Trials, which doesn't really map to our actual economic goal (Purchases). The only ad set that's working is the <strong>Free Trial Upgrade (retargeting)</strong>. The rest are targeting Predictive Audiences built on the wrong seed.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ad Set</th>
+              <th class="num-col">Spend</th>
+              <th class="num-col">Conv</th>
+              <th class="num-col">CPA</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="label-col">Free Trial Upgrade (retargeting)</td>
+              <td class="num-col">$1,606</td>
+              <td class="num-col">10</td>
+              <td class="num-col">$160</td>
+              <td><span class="pill good">Working</span></td>
+            </tr>
+            <tr>
+              <td class="label-col"><code>US_PredictiveAudience+WCAG_Purchase</code></td>
+              <td class="num-col">$2,115</td>
+              <td class="num-col">3</td>
+              <td class="num-col">$705</td>
+              <td><span class="pill warn">Above LTV</span></td>
+            </tr>
+            <tr>
+              <td class="label-col"><code>US_PredictiveAudience+WCAG_FreeTrial</code></td>
+              <td class="num-col">$2,697</td>
+              <td class="num-col">2</td>
+              <td class="num-col">$1,348</td>
+              <td><span class="pill warn">Above LTV</span></td>
+            </tr>
+            <tr>
+              <td class="label-col"><code>US_ClayList-Storyblok-Accounts</code></td>
+              <td class="num-col">$2,783</td>
+              <td class="num-col">1</td>
+              <td class="num-col">$2,783</td>
+              <td><span class="pill bad">Burning</span></td>
+            </tr>
+            <tr>
+              <td class="label-col"><code>US_ClayList-Storyblok-Contacts</code></td>
+              <td class="num-col">$2,631</td>
+              <td class="num-col">0</td>
+              <td class="num-col" style="color: var(--ink-faint)">n/a</td>
+              <td><span class="pill bad">Burning</span></td>
+            </tr>
+            <tr>
+              <td class="label-col">Unicourt case audience</td>
+              <td class="num-col">$1,631</td>
+              <td class="num-col">0</td>
+              <td class="num-col" style="color: var(--ink-faint)">n/a</td>
+              <td><span class="pill bad">Burning</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3><span class="num">02</span>Creative &amp; copy</h3>
+      <p>
+        <strong>The gap:</strong> Retargeting creatives (like the <code>DrakeMeme_Upgrade</code>) are doing great. Low CTR but high CVR, which is the classic retargeting signature. The cold prospecting ads get the clicks but zero signups.
+      </p>
+      <p>
+        <strong>Formats:</strong> We're running 100% Single Images right now. For B2B SaaS, Document Ads usually win on CTR and lead capture. That's a lever we haven't touched.
+      </p>
+      <p>
+        <strong>Copy:</strong> We're leaning on soft, qualitative hooks. We have great hard numbers to use (like <strong>38% of images missing alt text</strong>, or <strong>88K teams</strong> already using the product) but none of them are leading a headline. Also worth flagging: the Scanner landing page hands over value without an email gate, so users get what they came for and bounce.
+      </p>
+
+      <h3><span class="num">03</span>Account-level issues</h3>
+
+      <div class="callout">
+        The biggest thing I found: <strong>87% of our spend leaked to the Audience Network instead of the LinkedIn feed itself.</strong>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Placement</th>
+              <th class="num-col">Spend</th>
+              <th class="num-col">%</th>
+              <th class="num-col">Conv</th>
+              <th class="num-col">CPA</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="label-col">Audience Network</td>
+              <td class="num-col">$13,028</td>
+              <td class="num-col">87%</td>
+              <td class="num-col">6</td>
+              <td class="num-col">$2,171</td>
+            </tr>
+            <tr>
+              <td class="label-col">On LinkedIn</td>
+              <td class="num-col">$1,957</td>
+              <td class="num-col">13%</td>
+              <td class="num-col">0</td>
+              <td class="num-col" style="color: var(--ink-faint)">n/a</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        <strong>Tracking:</strong> Purchase events are showing zero across the entire account. We can't really measure true ROAS until we confirm the pixel is actually firing on the Stripe success page.
+      </p>
+      <p>
+        <strong>Budget &amp; targeting:</strong> 57% of our spend went to ads that produced only 3 conversions. The algorithm is favoring high-CTR cold ads over our high-CVR retargeting ones. We're also targeting some pretty irrelevant groups (Joomla, for example) and mixing seniority levels in a way that dilutes the audience.
+      </p>
+
+      <h3><span class="num">04</span>Recommendations for LinkedIn</h3>
+      <div class="recs">
+        <div class="rec">
+          <div class="rec-label">Immediate</div>
+          <ul>
+            <li>Disable Audience Network everywhere</li>
+            <li>Fix the Purchase pixel</li>
+            <li>Pause the burning ad sets</li>
+            <li>Double daily budget on Free Trial Upgrade to $40</li>
+          </ul>
+        </div>
+        <div class="rec">
+          <div class="rec-label">Next</div>
+          <ul>
+            <li>Rebuild Predictive Audience using paid customers</li>
+            <li>Restructure into 3 campaigns (Retargeting + ICP A + ICP B)</li>
+            <li>Test Document Ads and stat-heavy headlines</li>
+            <li>Expand targeting: Heads of SEO, Agency Owners, Ecom Directors</li>
+          </ul>
+        </div>
+        <div class="rec">
+          <div class="rec-label">Long-term</div>
+          <ul>
+            <li>Run a clean 60-day prospecting test with the fixes</li>
+            <li>If CPA &lt;$400: scale</li>
+            <li>If misses: consolidate to retargeting + ABM</li>
+            <li>Shift 30–40% of LinkedIn budget to Meta for volume</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ META ============ -->
+  <section class="platform">
+    <div class="container">
+      <div class="platform-tag">Part 02 / Meta Ads</div>
+      <h2>Meta works, but it's leaking creative.</h2>
+      <div class="platform-meta">
+        <span>Feb 20 to May 21, 2026</span>
+        <span>Spend $16,305</span>
+        <span>3 active campaigns of 16</span>
+      </div>
+
+      <div class="tldr">
+        <span class="tldr-label">TL;DR</span>
+        Meta is heavily outperforming LinkedIn. We spent ~$16K and got <strong>53 tracked purchases at a $308 blended CPA</strong>. The economics actually work here, especially on retargeting ($164 CPA). The big finding from the audit: <strong>67% of our budget got spent on creatives recycled from LinkedIn</strong>, which Meta's algorithm is clearly penalizing.
+      </div>
+
+      <h3><span class="num">01</span>Campaign structure</h3>
+      <p>
+        All 3 campaigns correctly optimize for Purchases. But the budget allocation is completely flat. EMEA is getting the same $5.4K as Global Retargeting despite an 11x worse CPA.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Campaign</th>
+              <th class="num-col">Ad sets</th>
+              <th class="num-col">Spend</th>
+              <th class="num-col">Purchases</th>
+              <th class="num-col">CPA</th>
+              <th>Verdict</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="label-col">Global Retargeting Purchase</td>
+              <td class="num-col">1</td>
+              <td class="num-col">$5,424</td>
+              <td class="num-col">33</td>
+              <td class="num-col">$164</td>
+              <td><span class="pill good">Scale it</span></td>
+            </tr>
+            <tr>
+              <td class="label-col">NAM Prospecting Purchase</td>
+              <td class="num-col">5</td>
+              <td class="num-col">$5,454</td>
+              <td class="num-col">17</td>
+              <td class="num-col">$321</td>
+              <td><span class="pill warn">Cleanup</span></td>
+            </tr>
+            <tr>
+              <td class="label-col">EMEA Prospecting Purchase</td>
+              <td class="num-col">5</td>
+              <td class="num-col">$5,428</td>
+              <td class="num-col">3</td>
+              <td class="num-col">$1,809</td>
+              <td><span class="pill bad">Restructure</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3><span class="num">02</span>The creative reuse leak</h3>
+      <p>
+        This is the biggest opportunity I see in the account. We're spending most of our money on creatives recycled from LinkedIn, and Meta's algorithm clearly doesn't like them.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Creative type</th>
+              <th class="num-col">Spend</th>
+              <th class="num-col">Purchases</th>
+              <th class="num-col">CPA</th>
+              <th class="num-col">CTR</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="label-col">Native Meta (Josh video + slack-convo)</td>
+              <td class="num-col">$5,314</td>
+              <td class="num-col">33</td>
+              <td class="num-col">$161</td>
+              <td class="num-col">3.28%</td>
+            </tr>
+            <tr>
+              <td class="label-col">Recycled from LinkedIn (static)</td>
+              <td class="num-col">$10,882</td>
+              <td class="num-col">20</td>
+              <td class="num-col">$544</td>
+              <td class="num-col">0.86%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        Native, conversational, and video formats are crushing it. Our absolute best ad in the account right now is <code>design-dev-slack-convo</code>, a simulated Slack conversation between Design, SEO, and Dev, pulling a <strong>$77 CPA</strong>. Meanwhile, the static squares from LinkedIn are getting forced into "video slideshows" on Reels and Stories, which is inflating our CPMs and killing delivery.
+      </p>
+
+      <h3><span class="num">03</span>Account-level issues</h3>
+      <p>
+        <strong>Broken targeting:</strong> Both NAM and EMEA are using Worldwide Lookalikes geo-filtered at the location level, which is structurally wrong. The seeds are also wrong (Active Trials instead of paid customers).
+      </p>
+      <p>
+        <strong>EMEA setup:</strong> One ad set is covering <strong>19 completely different markets</strong> (including some pretty random geos for this campaign like French Guiana, French Polynesia, and Saint Barthélemy) under "All languages." That mixes entirely different purchasing powers and CPMs into one bucket, and it's the main reason that CPA is sitting at $1,809.
+      </p>
+      <p>
+        <strong>Overlap:</strong> Meta is actively flagging audience overlap in the NAM ad sets. We also have <strong>$3,263 sunk in 9 ads</strong> that burned budget without producing a single purchase.
+      </p>
+
+      <h3><span class="num">04</span>Recommendations for Meta</h3>
+      <div class="recs">
+        <div class="rec">
+          <div class="rec-label">Immediate</div>
+          <ul>
+            <li>Pause EMEA prospecting in current form</li>
+            <li>Pause the 9 recycled ads wasting money</li>
+            <li>Switch from CBO to ABO</li>
+            <li>Apply Instagram placements to Global Retargeting</li>
+          </ul>
+        </div>
+        <div class="rec">
+          <div class="rec-label">Next</div>
+          <ul>
+            <li>Rebuild geo-specific Lookalikes from paid customers</li>
+            <li>Split EMEA into 3 sub-campaigns (UK, DACH, Southern Europe)</li>
+            <li>Produce 3–5 native Meta creatives in slack-convo style</li>
+            <li>Stop cross-posting LinkedIn creative to Meta</li>
+          </ul>
+        </div>
+        <div class="rec">
+          <div class="rec-label">Long-term</div>
+          <ul>
+            <li>Scale Global Retargeting to $150–200/day</li>
+            <li>Add UGC, founder POV, customer interview formats</li>
+            <li>Tighten age range to 24–55 across prospecting</li>
+            <li>Shift paid mix to 65–70% Meta, 30–35% LinkedIn</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COMPARISON ============ -->
+  <section class="compare">
+    <div class="container">
+      <div class="platform-tag">Part 03 / Side by Side</div>
+      <h2>Where Meta is <em>outperforming</em> LinkedIn.</h2>
+      <p style="color: rgba(255,255,255,0.7); font-size: 16px; max-width: 600px; margin-top: 12px;">
+        Even EMEA prospecting at $1,809 CPA, the worst Meta segment we have, is recoverable. LinkedIn's best cold prospecting ad set ($705 CPA) is sitting at the level of Meta's middle performers.
+      </p>
+
+      <div class="compare-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th>LinkedIn (90d)</th>
+              <th>Meta (90d)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="label-col">Spend</td>
+              <td class="num-col">$14,985</td>
+              <td class="num-col">$16,305</td>
+            </tr>
+            <tr>
+              <td class="label-col">Real conversions</td>
+              <td class="num-col">5 trials, 0 purchases</td>
+              <td class="num-col winner">53 purchases</td>
+            </tr>
+            <tr>
+              <td class="label-col">Blended CPA</td>
+              <td class="num-col">$2,997 / trial</td>
+              <td class="num-col winner">$308 / purchase</td>
+            </tr>
+            <tr>
+              <td class="label-col">Best ad set CPA</td>
+              <td class="num-col">$160 (retargeting)</td>
+              <td class="num-col">$164 (retargeting)</td>
+            </tr>
+            <tr>
+              <td class="label-col">Best individual ad CPA</td>
+              <td class="num-col">$80 (retargeting static)</td>
+              <td class="num-col winner">$77 (slack-convo)</td>
+            </tr>
+            <tr>
+              <td class="label-col">Purchase event firing</td>
+              <td class="num-col">No</td>
+              <td class="num-col winner">Yes</td>
+            </tr>
+            <tr>
+              <td class="label-col">Creative formats tested</td>
+              <td class="num-col">Single image only</td>
+              <td class="num-col winner">Video, Carousel, Collection, Static</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONCLUSION ============ -->
+  <section class="conclusion">
+    <div class="container">
+      <div class="platform-tag">Cross-platform conclusion</div>
+      <h2>One foundation. Two playbooks.</h2>
+
+      <p style="margin-top: 24px;">
+        Right now we're treating LinkedIn and Meta as if they were the same channel. They're running the same wrong seed audiences and the same static creatives. The data is pretty clear that <strong>they need different approaches</strong>. Meta is delivering real volume at a viable CAC ($308), while LinkedIn is struggling with broad prospecting.
+      </p>
+
+      <p>
+        To scale this efficiently, three things need to happen:
+      </p>
+
+      <div class="conclusion-actions">
+        <div class="action">
+          <div>
+            <h4>Fix the foundation</h4>
+            <p>Rebuild Lookalikes off our actual paid customers (closed-won), not Active Trials. And we have to validate that the Purchase pixel is firing correctly on LinkedIn. Without that, LinkedIn ROI is basically unmeasurable and Meta's seed is contaminated.</p>
+          </div>
+        </div>
+        <div class="action">
+          <div>
+            <h4>Build a platform-native creative pipeline</h4>
+            <p>Videos and simulated conversation formats for Meta. Document Ads and stat-heavy headlines for LinkedIn. The slack-convo ad (running at $77 CPA on Meta) and the DrakeMeme retargeting ad (around $80 CPA on LinkedIn) both prove that platform-native creative beats cross-posting.</p>
+          </div>
+        </div>
+        <div class="action">
+          <div>
+            <h4>Target the missing ICPs with the new positioning</h4>
+            <p>Right now both platforms over-index on Accessibility Specialists. The product also serves Heads of SEO, Agency Owners, Ecom Directors, and Developers. Each one needs its own audience setup and creative angle, anchored on the new "AI Visibility" positioning (ChatGPT, Perplexity, Claude) that the website has pivoted to but the ads haven't.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="container">
+      <p>Prepared by Tirso · Airwayz homework assignment · May 2026</p>
+    </div>
+  </footer>
+
+</body>
+</html>
